@@ -2,7 +2,7 @@
 
 # VPN Panel Uninstaller Script
 # This script removes all components installed by the setup.sh script
-# Author: Alrescha79 Panel VPN
+# Author: ROODYZAIN Panel VPN
 
 # Color definitions
 green="\e[38;5;82m"
@@ -27,7 +27,7 @@ clear
 
 echo -e "${red}╔═══════════════════════════════════════════════════════════════════════════╗${neutral}"
 echo -e "${red}║                            UNINSTALLER VPN PANEL                          ║${neutral}"
-echo -e "${red}║                              Alrescha79 Script                            ║${neutral}"
+echo -e "${red}║                              ROODYZAIN Script                            ║${neutral}"
 echo -e "${red}╚═══════════════════════════════════════════════════════════════════════════╝${neutral}"
 echo -e ""
 echo -e "${yellow}PERINGATAN: Script ini akan menghapus SEMUA komponen VPN Panel!${neutral}"
@@ -447,5 +447,5 @@ echo -e "${gray}  • Restart server tidak diperlukan (opsional)${neutral}"
 echo -e "${gray}  • Periksa service yang masih berjalan: systemctl list-units${neutral}"
 echo -e ""
 
-echo -e "${blue}Terima kasih telah menggunakan Alrescha79 VPN Panel!${neutral}"
+echo -e "${blue}Terima kasih telah menggunakan ROODYZAIN VPN Panel!${neutral}"
 echo -e "${gray}Akses SSH Anda tetap aman dan berfungsi normal.${neutral}"

@@ -118,7 +118,7 @@ echo -e "${green}╔════════════════════
 echo -e "${green}║                    Terima kasih telah menggunakan                     ║${neutral}"
 echo -e "${green}║                       ALRESCHA79 VPN PANEL                            ║${neutral}"
 echo -e "${green}║                                                                       ║${neutral}"
-echo -e "${green}║                 📱 Telegram: https://t.me/Alrescha79                  ║${neutral}"
+echo -e "${green}║                 📱 Telegram: https://t.me/Uudhh_bot                  ║${neutral}"
 echo -e "${green}║                                                                       ║${neutral}"
 echo -e "${green}║            Ketik perintah ${yellow}menu${green} untuk membuka panel kembali            ║${neutral}"
 echo -e "${green}╚═══════════════════════════════════════════════════════════════════════╝${neutral}"
