@@ -855,10 +855,19 @@ fi
 domain=$(cat /etc/xray/domain)
 /root/.acme.sh/acme.sh --upgrade --auto-upgrade
 /root/.acme.sh/acme.sh --set-default-ca --server letsencrypt
-/root/.acme.sh/acme.sh --issue -d "$domain" --standalone -k ec-256 || {
-    echo -e "${red}Gagal menerbitkan sertifikat untuk $domain${neutral}"
-    exit 1
-}
+# [FIX A5] acme.sh --issue mengembalikan kode 1 bila sertifikat masih
+# berlaku dan belum waktunya diperpanjang ("Skipping. Next renewal...").
+# Itu BUKAN kegagalan — jangan matikan instalasi karenanya. Bila sertifikat
+# di /etc/xray sudah ada dan masih berlaku >= 1 hari, lewati --issue dan
+# lanjut ke --install-cert.
+if ! /root/.acme.sh/acme.sh --issue -d "$domain" --standalone -k ec-256; then
+    if [ -s /etc/xray/xray.crt ] && [ -s /etc/xray/xray.key ] && openssl x509 -in /etc/xray/xray.crt -noout -checkend 86400 2>/dev/null; then
+        echo -e "${yellow}Sertifikat masih berlaku, issuance dilewati (acme.sh: Skipping) — lanjut.${neutral}"
+    else
+        echo -e "${red}Gagal menerbitkan sertifikat untuk $domain${neutral}"
+        exit 1
+    fi
+fi
 install -m 600 /dev/null /etc/xray/hostnames
 /root/.acme.sh/acme.sh --install-cert -d "$domain" --ecc \
     --fullchain-file /etc/xray/xray.crt --key-file /etc/xray/xray.key \
