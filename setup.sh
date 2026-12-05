@@ -269,10 +269,25 @@ if [ "$EUID" -ne 0 ]; then
     echo -e "${red}Script ini harus dijalankan sebagai root${neutral}"
     exit 1
 fi
+# [FIX B8] Matikan update otomatis Ubuntu SEBELUM apt dipakai.
+# Pada VPS baru, unattended-upgrades sedang berjalan dan memegang kunci
+# dpkg — apt installer menunggu ("Waiting for cache lock") lalu mati di
+# tengah jalan. Timer dimatikan supaya tidak hidup lagi selama instalasi.
+systemctl disable --now apt-daily.timer apt-daily-upgrade.timer unattended-upgrades.service >/dev/null 2>&1 || true
+pkill -f unattended-upgr >/dev/null 2>&1 || true
+sleep 2
+# Pulihkan paket yang konfigurasinya terpotong (mis. auto-update dimatikan
+# di tengah jalan) sebelum apt dipakai.
+dpkg --configure -a >/dev/null 2>&1 || true
+
 # Update package list
 if ! apt update -y; then
     echo -e "${red}Failed to update${neutral}"
 fi
+# Selaraskan paket yang versinya timpang (mis. libpam-modules 2.6 vs
+# libpam-modules-bin 2.8) supaya instalasi paket tidak gagal "Unmet
+# dependencies" di tengah jalan.
+apt --fix-broken install -y || echo -e "${red}Failed to fix broken packages${neutral}"
 
 # Install sudo if not installed
 if ! dpkg -s sudo >/dev/null 2>&1; then
@@ -1240,6 +1255,16 @@ EOF
 
 systemctl enable fail2ban >/dev/null 2>&1
 systemctl restart fail2ban
+
+# [FIX A4] Kembalikan kepemilikan log xray ke www-data.
+# Installer resmi xray (install-release.sh) membuat user `xray` dan
+# mengatur /var/log/xray menjadi milik xray:xray mode 700 — menimpa
+# chown www-data di awal script. Service xray di sini jalan sebagai
+# www-data, sehingga gagal start ("permission denied" pada access.log,
+# exit 23) sampai kepemilikan dikembalikan.
+chown www-data:www-data /var/log/xray /var/log/xray/access.log /var/log/xray/error.log 2>/dev/null || true
+chmod 775 /var/log/xray 2>/dev/null || true
+chmod 664 /var/log/xray/access.log /var/log/xray/error.log 2>/dev/null || true
 
 # [FIX A2] Regenerasi yha.pem tepat sebelum haproxy pertama kali start,
 # supaya haproxy tidak pernah membaca file kosong/kedaluwarsa.
