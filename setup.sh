@@ -231,7 +231,7 @@ ip=$(wget -qO- ipinfo.io/ip)
 echo -e "${green}═══════════════════════════════════════════════════════════════════════════${neutral}"
 echo -e "${green}                     SELAMAT DATANG DI PANEL VPN OPEN SOURCE              ${neutral}"
 echo -e "${green}═══════════════════════════════════════════════════════════════════════════${neutral}"
-echo -e "${yellow}                  Copyright (C) github.com/alrescha79-cmd/sc-vpn${neutral}"
+echo -e "${yellow}                        Copyright (C) ROODYZAIN${neutral}"
 echo -e ""
 echo -e "${blue}Melanjutkan dengan instalasi...${neutral}"
 sleep 2
