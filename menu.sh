@@ -37,6 +37,7 @@ wget -q -O exp "https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/p
 wget -q -O features "https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/project/features"
 wget -q -O manage-hostnames "https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/project/manage-hostnames"
 wget -q -O limitip "https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/project/limitip"
+wget -q -O limitipssh "https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/project/limitipssh"
 wget -q -O limitssh "https://raw.githubusercontent.com/alrescha79-cmd/sc-vpn/refs/heads/main/project/limitssh"
 wget -q -O logclear "https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/project/logclear"
 
@@ -89,6 +90,7 @@ chmod +x features
 chmod +x manage-hostnames
 install -m 755 manage-hostnames /usr/bin/manage-hostnames
 chmod +x limitip
+chmod +x limitipssh
 chmod +x limitssh
 chmod +x logclear
 
