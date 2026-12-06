@@ -82,7 +82,7 @@ send_telegram_notification() {
 <b>⏰ Expiration:</b> <code>$expiration</code>
 <b>✨ Type:</b> <code>TRIAL ACCOUNT</code>
 <b>══════════════════════════</b>
-<b>🔗 WSS Payload:</b> <code>GET wss://BUG.COM/ HTTP/1.1[crlf]Host: $domain[crlf]Upgrade: websocket[crlf][crlf]</code>
+<b>🔗 WSS Payload:</b> <code>GET wss://BUG.COM/fightertunnelssh HTTP/1.1[crlf]Host: $domain[crlf]Upgrade: websocket[crlf][crlf]</code>
 <b>📱 OpenVPN Link:</b> <code>https://$domain:81/allovpn.zip</code>
 <b>📁 Save Account Link:</b> <code>https://$domain:81/ssh-$user.txt</code>
 <b>══════════════════════════</b>
@@ -194,7 +194,7 @@ echo -e "OVPN UDP Port    : 2200"
 echo -e "BadVPN UDP       : 7100, 7300, 7300"
 echo -e "SlowDns Public Key: ${public_key}"
 print_rainbow "══════════════════════════════════════════════════════════════════════"
-echo -e "WSS Payload      : GET wss://BUG.COM/ HTTP/1.1[crlf]Host: $domain[crlf]Upgrade: websocket[crlf][crlf]"
+echo -e "WSS Payload      : GET wss://BUG.COM/fightertunnelssh HTTP/1.1[crlf]Host: $domain[crlf]Upgrade: websocket[crlf][crlf]"
 print_rainbow "══════════════════════════════════════════════════════════════════════"
 echo -e "OpenVPN Link     : https://$domain:81/allovpn.zip"
 print_rainbow "══════════════════════════════════════════════════════════════════════"
