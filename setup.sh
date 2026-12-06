@@ -1300,6 +1300,32 @@ else
     exit 1
 fi
 
+# [FIX A7] Pasang paket menu (menu.sh + package-gohide.sh) SEBELUM
+# pemeriksaan service — /usr/bin/quota (dan perintah menu lainnya) baru
+# ada setelah paket ini dipasang. Kalau pemeriksaan jalan dulu,
+# limitquota.service pasti gagal di install pertama (binary belum ada).
+cd
+
+clear
+echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
+echo -e "${green}                                  Install Menu              ${neutral}"
+echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
+
+
+wget https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/menu.sh && chmod +x menu.sh && ./menu.sh
+
+cd
+
+
+clear
+echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
+echo -e "${green}                               plugin ROODYZAIN        ${neutral}"
+echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
+
+
+wget https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/package-gohide.sh && chmod +x package-gohide.sh && ./package-gohide.sh
+cd 
+rm -rf package-gohide.sh
 sudo systemctl daemon-reload
 services=(
     "vmess@config.service"
@@ -1343,28 +1369,6 @@ done
 sudo systemctl restart netfilter-persistent
 
 
-cd
-
-clear
-echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
-echo -e "${green}                                  Install Menu              ${neutral}"
-echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
-
-
-wget https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/menu.sh && chmod +x menu.sh && ./menu.sh
-
-cd
-
-
-clear
-echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
-echo -e "${green}                               plugin ROODYZAIN        ${neutral}"
-echo -e "${blue}══════════════════════════════════════════════════════════════════════${neutral}"
-
-
-wget https://raw.githubusercontent.com/roodyzain7/sc-vpn-fixed/main/package-gohide.sh && chmod +x package-gohide.sh && ./package-gohide.sh
-cd 
-rm -rf package-gohide.sh
 
 
 
