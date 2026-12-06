@@ -269,6 +269,21 @@ if [ "$EUID" -ne 0 ]; then
     echo -e "${red}Script ini harus dijalankan sebagai root${neutral}"
     exit 1
 fi
+# [FIX A6] Jangan pernah berhenti di prompt conffile dpkg.
+# Script ini menulis config (haproxy.cfg, dropbear, dsb.) SEBELUM paketnya
+# di-install apt — saat apt membongkar paket, dpkg menemukan conffile di
+# disk sudah berbeda dari bawaan paket lalu bertanya interaktif
+# (Y/I/N/O/D/Z "keep your currently-installed version?"). Pada install
+# non-interaktif (nohup, stdin /dev/null) dpkg mendapat EOF lalu gagal
+# ("end of file on stdin at conffile prompt") dan paket tertinggal
+# setengah terkonfigurasi (iU). DEBIAN_FRONTEND=noninteractive TIDAK
+# menekan prompt ini (itu level dpkg, bukan debconf). Solusinya: semua
+# panggilan apt/apt-get di script ini otomatis membawa
+# Dpkg::Options --force-confdef (pertahankan conffile yang sudah diubah
+# script, tanpa bertanya).
+apt() { command apt -o Dpkg::Options::="--force-confdef" "$@"; }
+apt-get() { command apt-get -o Dpkg::Options::="--force-confdef" "$@"; }
+
 # [FIX B8] Matikan update otomatis Ubuntu SEBELUM apt dipakai.
 # Pada VPS baru, unattended-upgrades sedang berjalan dan memegang kunci
 # dpkg — apt installer menunggu ("Waiting for cache lock") lalu mati di
